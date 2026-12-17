@@ -60,7 +60,7 @@
   <div id="hud">
     <div class="pill">
       <span id="engine-dot" class="dot"></span>
-      <span id="engine-label">NiRa 3D • Checking 8765...</span>
+      <span id="engine-label">NiRa 3D • Checking 8766...</span>
     </div>
     <div class="pill" id="device-label">Motorola Edge 60 Pro</div>
   </div>
@@ -162,15 +162,15 @@
 
     async function checkEngine() {
       try {
-        const res = await fetch("http://127.0.0.1:8765/health", { signal: AbortSignal.timeout(1500) });
+        const res = await fetch("http://127.0.0.1:8766/health", { signal: AbortSignal.timeout(1500) });
         if (res.ok) {
           dotEl.classList.add("ok");
-          engineLabelEl.textContent = "NiRa Core Online (8765)";
+          engineLabelEl.textContent = "NiRa Core Online (8766)";
           return;
         }
       } catch (_) {}
       dotEl.classList.remove("ok");
-      engineLabelEl.textContent = "Termux Core Offline (8765)";
+      engineLabelEl.textContent = "Termux Core Offline (8766)";
     }
     checkEngine();
     setInterval(checkEngine, 5000);
@@ -182,7 +182,7 @@
       statusEl.textContent = "You: " + prompt;
 
       try {
-        const res = await fetch("http://127.0.0.1:8765/chat", {
+        const res = await fetch("http://127.0.0.1:8766/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ message: prompt })
@@ -192,7 +192,7 @@
         statusEl.textContent = "NiRa: " + reply;
         speak(reply);
       } catch (_) {
-        const offlineMsg = "Termux-ல 8765 engine ஆஃப்லைன்ல இருக்கு, ஆனா 3D அவதார் & குரல் தயாரா இருக்கு!";
+        const offlineMsg = "Termux-ல 8766 engine ஆஃப்லைன்ல இருக்கு, ஆனா 3D அவதார் & குரல் தயாரா இருக்கு!";
         statusEl.textContent = offlineMsg;
         speak(offlineMsg);
       }
